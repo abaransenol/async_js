@@ -1,36 +1,12 @@
-//regular function and arrow function
-//js has two type of functions: regular function and arrow function.
-
 /*
-    regular function is default way for writing a function. it starts with a function keyword, name of
-    the function and parameter paranthesis. in js, code of the functions written in curly braces.
+    setTimeout Function
+    setTimeout function is a function that makes a job done after a time interval. It takes two parameters.
+    First parameter is a function. This function is called and ran when the time needed to be waited is out.
+    Second parameter is a int value. This is the time to wait. Its unit is millisecons (ms).
 */
 
-function sumRegularFunction (a, b) {
-    return a + b
-}
+setTimeout(() => console.log("Time is out."), 3000)
 
 /*
-    arrow function is a special way for writing a function. this type of function can be assigned to a
-    variable such as const, let or var. other side of the equal sign, parameter paranthesis is written.
-    then, an arrow (=>) is placed and curly braces are written.
+    In this example, JS engine waited 3000 ms (3 seconds) for running the callback function.
 */
-
-const sumArrowFunction = (a, b) => {
-    return a + b
-}
-
-/*
-    for using arrow function, curly braces can be omitted for the single line of code. after the arrow
-    sign, the code is written. This code line is returned by default after the call of arrow function.
-*/
-
-const sumArrowFunctionBracesOmitted = (a, b) => a + b
-
-/*
-    both regular and arrow functions called in the same way.
-*/
-
-console.log(sumRegularFunction(2, 2)) // 4
-console.log(sumArrowFunction(2, 2))  // 4
-console.log(sumArrowFunctionBracesOmitted(2, 2)) // 4
