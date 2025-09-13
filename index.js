@@ -1,58 +1,59 @@
 /*
-    In javascript programming, sometimes its needed to be waited an asynchronous function's result for
-    trigger an another asynchronous function.
+    In this example, an ice cream shop's working principle is simulated from ordering an ice cream to
+    its serve to the customer. 
 */
 
-const downloadImage = (processImageCallback) => {
-    let image = ""
-    setTimeout(() => {
-        console.log("image is downloaded!")
-        image = "image"
-    }, 3000)
-
-    processImageCallback(image)
+const stocks = {
+    fruits: ["strawberry", "grapes", "banana", "apple"],
+    liquid: ["water", "ice"],
+    holder: ["cone", "cup", "stick"],
+    toppings: ["chocolate", "peanuts"]
 }
 
-const processImage = (image) => {
+const order = (fruitName, callProduction) => {
     setTimeout(() => {
-        console.log(`${image} is processed!`)
+        console.log(`${fruitName} has been ordered!`)
+
+        callProduction()
     }, 2000)
 }
 
-downloadImage(processImage)
-
-/*
-    In this example, for processing image, image needed to be downloaded properly. Downloading an image
-    takes 3 seconds while processing it tooks 2 seconds. In this code, there are two separated asynchronous
-    functions for purposes. However, javascript runs those functions in different lines simultaneously.
-    Because of that, image process event is started and then done before image has not been downloaded
-    even! 
-
-    For solving this problem, asynchronous functions needed to be nested by each other. First, the image
-    needed to be downloaded. After that, image processing needed to be done inside the download function.
-*/
-
-const downloadImageCorrect = (processImageCallback) => {
-    let image = ""
+const production = () => {
     setTimeout(() => {
-        console.log("image is downloaded!")
-        image = "image"
+        console.log("production has been started!")
+        setTimeout(() => {
+            console.log("the fruit has been chopped!")
 
-        processImageCallback(image)
-    }, 3000)
+            setTimeout(() => {
+                console.log(`${stocks.liquid[0]} and ${stocks.liquid[1]} have been added!`)
 
+                setTimeout(() => {
+                    console.log("the machine has been started!")
+
+                    setTimeout(() => {
+                        console.log(`ice cream has been placed over the ${stocks.holder[0]}!`)
+
+                        setTimeout(() => {
+                            console.log(`${stocks.toppings[0]} has been put top of the ice cream!`)
+
+                            setTimeout(() => {
+                                console.log("Ice cream has been served to the customer!")
+                            }, 2000)
+                        }, 3000)
+                    }, 2000)
+                }, 1000)
+            }, 1000)
+        }, 2000)
+    }, 0)
 }
 
-const processImageCorrect = (image) => {
-    setTimeout(() => {
-        console.log(`${image} is processed!`)
-    }, 2000)
-}
-
-downloadImageCorrect(processImageCorrect)
+order(stocks.fruits[0], production)
 
 /*
-    While this solution is work for this example, there can be conditions for much more amount of
-    nested asynchronous functions needed to be used for getting the code worked. In this situations,
-    the solutions cause an another problem, callback hell.
+    This style of code is works perfectly. However, the code readability is very low. This is named
+    as callback hell. 8 nested callback functions are used for this purpose. While there are simple
+    console.log's are used, more complicated functions can be used for real-life tasks. In complicated
+    situations, code maintainability is becoming harder and harder. Because of that, the callback hell
+    problem needed to be solved.
+
 */
