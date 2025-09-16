@@ -1,79 +1,45 @@
 /*
-    Error handling in async functions can be done by try/catch/finally methods similar with regular 
-    methods. Asynchronous code is placed inside the try statement. Try statement is similar with the
-    then() function in promises.
-    
-    If an error occurs in try statement, function jumps to the catch statement. Catch statement has an
-    variable that holds the error caused to jumped in this statement. Catch part is similar with the
-    promise object's catch() function with reason parameter inside the callback function.
-    
-    Finally, whether an error is occured or not, finally statement runs. This part is equivalent with
-    the finally() function of promise.
+    In this example, ice cream shop system will be rewritten with async/await structure.
 */
 
-function asyncOperation(callback, time) {
+const stocks = {
+    fruits: ["strawberry", "grapes", "banana", "apple"],
+    liquid: ["water", "ice"],
+    holder: ["cone", "cup", "stick"],
+    toppings: ["chocolate", "peanuts"]
+}
+
+const isShopOpen = true
+
+const doJob = async (callback, time) => {
     return new Promise((resolve, reject) => {
-        if (!time) return reject("No timeout passed.")
+        if (!isShopOpen) return reject("shop is not open.")
 
         setTimeout(() => resolve(callback()), time)
     })
 }
 
-const withPromises = () => {
-    asyncOperation(() => console.log("a"), 1000)
-        .then(() => asyncOperation(() => console.log("b"), 1500))
-        .then(() => asyncOperation(() => console.log("c"), 1000))
-        .then(() => asyncOperation(() => console.log("d")))
-        .then(() => asyncOperation(() => console.log("e"), 2000))
-        .catch((reason) => console.log(reason))
-        .finally(() => console.log("Process is done!"))
-}
-
-const withAsyncAwait = async () => {
+const shop = async () => {
     try {
-        await asyncOperation(() => console.log("a"), 1000)
-        await asyncOperation(() => console.log("b"), 1500)
-        await asyncOperation(() => console.log("c"), 1000)
-        await asyncOperation(() => console.log("d"))
-        await asyncOperation(() => console.log("e"), 2000)
-    } catch(err) {
-        console.log(err) 
+        await doJob(() => console.log(`${stocks.fruits[0]} has been selected!`), 1000)
+            .then(() => doJob(() => console.log("production has been started!"), 0))
+            .then(() => doJob(() => console.log("the fruit has been chopped!"), 2000))
+            .then(() => doJob(() => console.log(`${stocks.liquid[0]} and ${stocks.liquid[1]} have been added!`), 1000))
+            .then(() => doJob(() => console.log("the machine has been started!"), 1000))
+            .then(() => doJob(() => console.log(`ice cream has been placed over the ${stocks.holder[0]}!`), 2000))
+            .then(() => doJob(() => console.log(`${stocks.toppings[0]} has been put top of the ice cream!`), 3000))
+            .then(() => doJob(() => console.log("Ice cream has been served to the customer!"), 2000))
+    } catch (err) {
+        console.log("No ice cream has been served because", err)
     } finally {
-        console.log("Process is done!")
+        console.log("Customer is left.")
     }
 }
 
-withPromises()
-withAsyncAwait()
+shop()
 
 /*
-    Because of async functions are wrapped promises, they can be used similar way with promises
-    as well. Partially or fully promise-like syntax is allowed in javascript.
+    Because of async/await is wrapped promises, every code written in promises is can be written in
+    async/await as well. Basically, async/await makes promises more readable and understandable while
+    still allowing to use its functions freely. 
 */
-
-const withAsyncAwaitLikePromises = async () => {
-    try {
-        await asyncOperation(() => console.log("a"), 1000)
-            .then(() => asyncOperation(() => console.log("b"), 1500))
-            .then(() => asyncOperation(() => console.log("c"), 1000))
-            .then(() => asyncOperation(() => console.log("d")))
-            .then(() => asyncOperation(() => console.log("e"), 2000))
-    } catch(err) {
-        console.log(err) 
-    } finally {
-        console.log("Process is done!")
-    }
-}
-
-const withAsyncAwaitFullyLikePromises = async () => {
-    await asyncOperation(() => console.log("a"), 1000)
-        .then(() => asyncOperation(() => console.log("b"), 1500))
-        .then(() => asyncOperation(() => console.log("c"), 1000))
-        .then(() => asyncOperation(() => console.log("d")))
-        .then(() => asyncOperation(() => console.log("e"), 2000))
-        .catch((err) => console.log(err))
-        .finally(() => console.log("Process is done!"))
-}
-
-withAsyncAwaitLikePromises()
-withAsyncAwaitFullyLikePromises()
