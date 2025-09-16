@@ -1,5 +1,9 @@
 /*
-    In this example, ice cream shop system will be rewritten with async/await structure.
+    Evolution of the ice cream shop example
+    
+    1. Nested Callbacks
+    2. Promises
+    3. async/await 
 */
 
 const stocks = {
@@ -10,6 +14,112 @@ const stocks = {
 }
 
 const isShopOpen = true
+
+/*
+    1- Nested Callbacks
+*/
+
+const orderCallbackVersion = (fruitName, callProduction) => {
+    setTimeout(() => {
+        console.log(`${fruitName} has been ordered!`)
+
+        callProduction()
+    }, 2000)
+}
+
+const production = () => {
+    setTimeout(() => {
+        console.log("production has been started!")
+        setTimeout(() => {
+            console.log("the fruit has been chopped!")
+
+            setTimeout(() => {
+                console.log(`${stocks.liquid[0]} and ${stocks.liquid[1]} have been added!`)
+
+                setTimeout(() => {
+                    console.log("the machine has been started!")
+
+                    setTimeout(() => {
+                        console.log(`ice cream has been placed over the ${stocks.holder[0]}!`)
+
+                        setTimeout(() => {
+                            console.log(`${stocks.toppings[0]} has been put top of the ice cream!`)
+
+                            setTimeout(() => {
+                                console.log("Ice cream has been served to the customer!")
+                            }, 2000)
+                        }, 3000)
+                    }, 2000)
+                }, 1000)
+            }, 1000)
+        }, 2000)
+    }, 0)
+}
+
+orderCallbackVersion(stocks.fruits[0], production)
+
+
+
+
+
+/*
+    2- Promises
+*/
+
+function orderPromisesVersion(work, time) {
+    return new Promise((resolve, reject) => {
+        if (!isShopOpen)
+            return reject(console.log("Shop is not open."))
+        
+        setTimeout(() => resolve(work()), time)
+    })
+}
+
+orderPromisesVersion(() => console.log(`${stocks.fruits[0]} has been selected!`), 1000)
+
+.then(() => {
+    return orderPromisesVersion(() => console.log("production has been started!"), 0)
+})
+
+.then(() => {
+    return orderPromisesVersion(() => console.log("the fruit has been chopped!"), 2000)}
+)
+
+.then(() => {
+    return orderPromisesVersion(() => console.log(`${stocks.liquid[0]} and ${stocks.liquid[1]} have been added!`), 1000)
+})
+
+.then(() => {
+    return orderPromisesVersion(() => console.log("the machine has been started!"), 1000)
+})
+
+.then(() => {
+    return orderPromisesVersion(() => console.log(`ice cream has been placed over the ${stocks.holder[0]}!`), 2000)
+})
+
+.then(() => {
+    return orderPromisesVersion(() => console.log(`${stocks.toppings[0]} has been put top of the ice cream!`), 3000)
+})
+
+.then(() => {
+    return orderPromisesVersion(() => console.log("Ice cream has been served to the customer!"), 2000)
+})
+
+.catch(() => {
+    console.log("No ice cream has been served.")
+})
+
+.finally(() => {
+    console.log("Customer is left.")
+})
+
+
+
+
+
+/*
+    3- async functions and await
+*/
 
 const doJob = async (callback, time) => {
     return new Promise((resolve, reject) => {
@@ -37,9 +147,3 @@ const shop = async () => {
 }
 
 shop()
-
-/*
-    Because of async/await is wrapped promises, every code written in promises is can be written in
-    async/await as well. Basically, async/await makes promises more readable and understandable while
-    still allowing to use its functions freely. 
-*/
